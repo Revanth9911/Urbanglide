@@ -1,0 +1,13 @@
+description: Looks up user summary by email for user-service AuthClient
+request:
+  method: GET
+  url: /api/auth/user
+  queryParameters:
+    email: alice@example.com
+  headers:
+    Authorization: Bearer valid-user-token
+response:
+  status: 200
+  headers:
+    Content-Type: text/plain;charset=UTF-8
+  body: "User found: alice@example.com"

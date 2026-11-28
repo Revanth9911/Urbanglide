@@ -1,0 +1,18 @@
+description: Returns a user profile by profile ID when called by ride-service
+request:
+  method: GET
+  url: /api/users/profile/id/20
+  headers:
+    Authorization: Bearer valid-driver-token
+response:
+  status: 200
+  headers:
+    Content-Type: application/json
+  body:
+    id: 20
+    authUserId: 202
+    name: Bob Passenger
+    email: bob@example.com
+    phone: "+919111222333"
+    role: PASSENGER
+    rating: 5.0

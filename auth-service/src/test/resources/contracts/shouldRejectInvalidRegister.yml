@@ -1,0 +1,22 @@
+description: Rejects invalid registration payloads with HTTP 400 validation errors
+request:
+  method: POST
+  url: /api/auth/register
+  headers:
+    Content-Type: application/json
+  body:
+    name: ""
+    email: "not-an-email"
+    password: "123"
+    role: "ADMIN"
+response:
+  status: 400
+  headers:
+    Content-Type: application/json
+  body:
+    error: "Validation failed"
+    fieldErrors:
+      name: "Name is required"
+      email: "Email must be valid"
+      password: "Password must be at least 6 characters"
+      role: "Role must be PASSENGER or DRIVER"
